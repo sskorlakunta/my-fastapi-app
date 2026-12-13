@@ -39,8 +39,3 @@ def list_items(
     limit: int = Query(100, ge=1, le=1000),
 ):
     return _items_db[skip : skip + limit]
-
-
-@app.get("/all-lists", response_model=list[Item])
-def all_lists():
-    return _items_db

@@ -44,23 +44,3 @@ def test_list_pagination():
 def test_list_invalid_pagination_params():
     response = client.get("/list", params={"skip": -1})
     assert response.status_code == 422
-
-
-def test_all_lists_empty():
-    response = client.get("/all-lists")
-    assert response.status_code == 200
-    assert response.json() == []
-
-
-def test_all_lists_returns_all_items():
-    items = [
-        {"name": "Widget", "price": 9.99},
-        {"name": "Gadget", "price": 19.99},
-        {"name": "Gizmo", "price": 29.99},
-    ]
-    for item in items:
-        client.post("/items", json=item)
-
-    response = client.get("/all-lists")
-    assert response.status_code == 200
-    assert response.json() == items
